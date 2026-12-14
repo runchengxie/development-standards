@@ -78,7 +78,7 @@ export function validateOutput(path: string): string {
     const manifest: Manifest = JSON.parse(
       readFileSync(manifestPath, "utf8"),
     );
-    if (manifest.owner !== "quant-workspace-standards")
+    if (manifest.owner !== "development-standards" && manifest.owner !== "quant-workspace-standards")
       throw new Error("Unrecognized output owner");
     const known = new Set([...generatedFiles, ...ownedRetiredFiles(manifest), marker]);
     if (filesWithin(output).some((path) => !known.has(path)))
@@ -103,7 +103,7 @@ export function publishOutput(staging: string, outputPath: string): void {
     writeFileSync(
       join(next, marker),
       JSON.stringify({
-        owner: "quant-workspace-standards",
+        owner: "development-standards",
         files: generatedFiles,
       }) + "\n",
     );

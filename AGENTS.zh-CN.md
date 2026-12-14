@@ -2,7 +2,7 @@
 
 这些规范适用于包含多个独立仓库的工作区。修改前先确定目标仓库，并读取它自己的 `AGENTS.md`。将每个仓库视为独立项目。
 
-本文是 [英文规范](https://github.com/runchengxie/quant-workspace-standards/blob/main/AGENTS.md) 的 `zh-CN` 本地化版本。
+本文是 [英文规范](https://github.com/runchengxie/development-standards/blob/main/AGENTS.md) 的 `zh-CN` 本地化版本。
 
 ## 指令作用范围与工作区根目录
 

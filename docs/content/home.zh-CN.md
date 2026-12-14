@@ -1,8 +1,8 @@
-# 工作区规范
+# 开发规范
 
-与 AI 编程助手共同维护多个仓库，明确[项目归属](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/maintenance/lifecycle.zh-CN.md)，验证改动并安排旧项目退役。
+与 AI 编程助手共同维护多个仓库，明确[项目归属](https://github.com/runchengxie/development-standards/blob/main/docs/maintenance/lifecycle.zh-CN.md)，验证改动并安排旧项目退役。
 
-保留已有工作、验证修改是通用原则。采用前，先核对[本工作区的合并权限和目录选择](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/adopting.zh-CN.md)。
+保留已有工作、验证修改是通用原则。采用前，先核对[本工作区的合并权限和目录选择](https://github.com/runchengxie/development-standards/blob/main/docs/adopting.zh-CN.md)。
 
 <ol class="handbook-index">
 <li><span class="index-number" aria-hidden="true">01</span><div><a href="standards/index.html">开发规范</a><p>开发隔离、契约、验证和交付规则</p></div></li>

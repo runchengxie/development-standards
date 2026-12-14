@@ -62,6 +62,7 @@ test("publishing removes a retired generated cases page only when the prior mani
     writeFileSync(join(output, "cases/index.html"), "old case page");
     writeFileSync(join(output, ".standards-site.json"), JSON.stringify({ owner: "quant-workspace-standards", files: [...generatedFiles, "cases/index.html"] }));
     publishOutput(staging, output);
+    assert.equal(JSON.parse(readFileSync(join(output, ".standards-site.json"), "utf8")).owner, "development-standards");
     assert.equal(existsSync(join(output, "cases/index.html")), false);
     assert.equal(readFileSync(join(output, "index.html"), "utf8"), "new");
     mkdirSync(join(output, "cases"));
@@ -84,7 +85,7 @@ test("failed publication leaves the previously published site intact", () => {
     }
     writeFileSync(
       join(output, ".standards-site.json"),
-      JSON.stringify({ owner: "quant-workspace-standards", files: generatedFiles }),
+      JSON.stringify({ owner: "development-standards", files: generatedFiles }),
     );
     const missing = generatedFiles.at(-1)!;
     rmSync(join(staging, missing));

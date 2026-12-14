@@ -14,7 +14,7 @@ const catalogJson = JSON.stringify(catalog).replaceAll('<', '\\u003c');
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23252520'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='serif' font-size='25' fill='%23faf9f6'%3EQ%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23252520'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='serif' font-size='25' fill='%23faf9f6'%3ED%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="AI-assisted development practices, maintenance playbooks and workspace standards." />
   <title>{catalog['en-US'][page]} · {catalog['en-US'].brand}</title>
   <script is:inline set:html={themeScript}></script>
@@ -42,7 +42,7 @@ const catalogJson = JSON.stringify(catalog).replaceAll('<', '\\u003c');
     </div>
   </header>
   <main id="main"><slot /></main>
-  <footer><a href="https://github.com/runchengxie/quant-workspace-standards">GitHub</a></footer>
+  <footer><a href="https://github.com/runchengxie/development-standards">GitHub</a></footer>
 </div>
 <script is:inline id="locale-catalog" type="application/json" set:html={catalogJson}></script>
 <script is:inline set:html={mainScript}></script>

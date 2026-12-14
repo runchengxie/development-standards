@@ -1,8 +1,8 @@
-# Workspace Standards
+# Development Standards
 
 Use these standards when working with AI coding agents across repositories. They define where code and data belong, how to verify a change, and how to transfer responsibility when a project moves.
 
-[中文说明](README.zh-CN.md) · [Read the website](https://runchengxie.github.io/quant-workspace-standards/)
+[中文说明](README.zh-CN.md) · [Read the website](https://runchengxie.github.io/development-standards/)
 
 ## What this covers
 
@@ -19,7 +19,7 @@ Preserving work, verifying changes and respecting authorization are general prin
 
 Start with [the standards](AGENTS.md), or [the Chinese translation](AGENTS.zh-CN.md). Adapt the general rules to your workspace and keep project-specific boundaries and validation commands in each project's AGENTS.md. Configure each tool to [explicitly load workspace instructions](docs/adopting.md#instruction-layers-and-explicit-loading), including when starting inside a repository or task worktree.
 
-For recurring repository maintenance, use [repo-maintenance](scripts/repo-maintenance/SKILL.md). It supports read-only audits, code maintenance, documentation checks and closeout. The [Prompts & Skill page](https://runchengxie.github.io/quant-workspace-standards/playbooks/index.html) provides the standalone prompts, installation instructions and a complete simulated example.
+For recurring repository maintenance, use [repo-maintenance](scripts/repo-maintenance/SKILL.md). It supports read-only audits, code maintenance, documentation checks and closeout. The [Prompts & Skill page](https://runchengxie.github.io/development-standards/playbooks/index.html) provides the standalone prompts, installation instructions and a complete simulated example.
 
 ## Further reading
 

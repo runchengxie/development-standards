@@ -1,8 +1,8 @@
-# Workspace Standards
+# Development Standards
 
-Working with AI coding agents across repositories, from [project ownership](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/maintenance/lifecycle.md) to verification and retirement.
+Working with AI coding agents across repositories, from [project ownership](https://github.com/runchengxie/development-standards/blob/main/docs/maintenance/lifecycle.md) to verification and retirement.
 
-Preserving work and validating changes are general principles. Review [this workspace’s merge permissions and layout choices](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/adopting.md) before adopting the standards.
+Preserving work and validating changes are general principles. Review [this workspace’s merge permissions and layout choices](https://github.com/runchengxie/development-standards/blob/main/docs/adopting.md) before adopting the standards.
 
 <ol class="handbook-index">
 <li><span class="index-number" aria-hidden="true">01</span><div><a href="standards/index.html">Development standards</a><p>Development isolation, contracts, validation and delivery rules</p></div></li>

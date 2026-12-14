@@ -15,7 +15,7 @@ test.beforeAll(async () => {
   server = createServer((request, response) => {
     const pathname = new URL(request.url ?? "/", "http://local").pathname;
     const path = pathname
-      .replace(/^\/quant-workspace-standards\//, "")
+      .replace(/^\/development-standards\//, "")
       .replace(/\/$/, "/index.html");
     const isStandard = ["downloads/AGENTS.md", "downloads/AGENTS.zh-CN.md"].includes(path);
     if (!pagePaths.includes(path) && !isStandard) {
@@ -33,7 +33,7 @@ test.beforeAll(async () => {
   const address = server.address();
   if (!address || typeof address === "string")
     throw new Error("No HTTP test address");
-  origin = `http://127.0.0.1:${address.port}/quant-workspace-standards`;
+  origin = `http://127.0.0.1:${address.port}/development-standards`;
 });
 test.afterAll(async () => {
   await new Promise<void>((done, reject) =>
@@ -106,7 +106,7 @@ test("Chinese selection changes standards body, brand and page title", async ({
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.selectOption(".locale", "zh-CN");
   await expect(page.locator(".standard-intro h1:visible")).toHaveText("代码工作区规范");
-  await expect(page.locator(".brand")).toHaveText("项目开发 · 工程实践");
+  await expect(page.locator(".brand")).toHaveText("开发规范");
   await expect(page).toHaveTitle(/开发规范/);
   await expect(page.locator("main")).toContainText("固定的目录名称");
   await expect(page.locator('[data-locale="en-US"]')).toBeHidden();
@@ -327,11 +327,11 @@ test("missing UI translations fall back to English and then the stable key", asy
 
 test("home presents two entries and playbooks presents two ways to do the same work", async ({ page }) => {
   await page.goto(url('index.html'));
-  await expect(page.locator('main h1:visible')).toHaveText('Workspace Standards');
+  await expect(page.locator('main h1:visible')).toHaveText('Development Standards');
   await expect(page.getByRole('link', { name: 'project ownership' })).toHaveAttribute('href', /\/docs\/maintenance\/lifecycle\.md$/);
   await expect(page.locator('.locale-panel:visible .handbook-index li')).toHaveCount(2);
   await page.selectOption('.locale', 'zh-CN');
-  await expect(page.locator('main h1:visible')).toHaveText('工作区规范');
+  await expect(page.locator('main h1:visible')).toHaveText('开发规范');
   await expect(page.getByRole('link', { name: '项目归属' })).toHaveAttribute('href', /\/docs\/maintenance\/lifecycle\.zh-CN\.md$/);
   await expect(page.locator('[data-locale="zh-CN"] .handbook-index a')).toHaveText(['开发规范', '提示词与 Skill']);
   await expect(page.locator('main')).not.toContainText('适用范围');
