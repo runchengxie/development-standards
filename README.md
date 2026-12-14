@@ -1,6 +1,6 @@
-# AI-Assisted Development Standards
+# Workspace Standards
 
-Practical rules for working with AI coding agents. They cover how to inspect a project, keep parallel changes separate, verify behavior, and finish delivery without losing other people's work.
+Use these standards when working with AI coding agents across repositories. They define where code and data belong, how to verify a change, and how to transfer responsibility when a project moves.
 
 [中文说明](README.zh-CN.md) · [Read the website](https://runchengxie.github.io/quant-workspace-standards/)
 
@@ -23,6 +23,7 @@ For recurring repository maintenance, use [repo-maintenance](scripts/repo-mainte
 
 ## Further reading
 
+- [Project ownership, verification and retirement](docs/maintenance/lifecycle.md)
 - [Local setup](docs/workspace-configuration.md)
 - [Read-only push, cleanup and standards checks](docs/maintenance/tools.en.md)
 - [Local validation receipts and recovery evidence](docs/maintenance/validation-evidence.md)

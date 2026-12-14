@@ -1,6 +1,6 @@
-# AI 辅助开发规范
+# 工作区规范
 
-这套规范说明怎样和 AI 编程助手一起维护项目。从动手前了解项目，到分开处理多个任务、验证修改，再到提交和收尾，都有对应的规则。
+这套规范适用于与 AI 编程助手共同维护多个仓库的工作区。它说明代码和数据放在哪里、怎样验证改动，以及项目迁移时如何交接维护职责。
 
 [English](README.md) · [在线阅读](https://runchengxie.github.io/quant-workspace-standards/)
 
@@ -23,6 +23,7 @@
 
 ## 需要时再看
 
+- [项目归属、验证与退役](docs/maintenance/lifecycle.zh-CN.md)
 - [本地配置](docs/workspace-configuration.zh-CN.md)
 - [推送、清理与规范差异的只读检查](docs/maintenance/tools.zh-CN.md)
 - [本地验证回执与恢复证据](docs/maintenance/validation-evidence.zh-CN.md)

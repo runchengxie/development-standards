@@ -29,6 +29,12 @@ These standards apply to a workspace containing multiple independent repositorie
 - Use progressive disclosure for lengthy provenance and reproduction details. Keep material uncertainty, source changes, and limitations visible wherever they affect the conclusion. Preserve complete research records and stable identifiers even when their presentation is folded or moved.
 - Review generated prose for obscure wording, literal translations, unnecessary language mixing, repetition, and formulaic or promotional phrasing. Write natural language that a native speaker can read easily. Explain necessary specialist terms briefly and retain accurate names, quotations, technical identifiers, and inline code where useful.
 
+## Project Ownership and Retirement
+
+- Identify the repository responsible for each capability and the contract its consumers use. Keep the owner, verification command, expected result and last verified revision in project records. Refresh the check when the contract changes. External playbooks must respect local permissions and cleanup rules.
+- For a handoff, trace redirects to the final owner, compare behavior on the same inputs and check live consumers, jobs and recovery paths. Keep the old entry point available while acceptance or dependencies remain unresolved. Record which responsibilities moved and which remain.
+- Distinguish a maintenance decision from the host's archive flag. Before archiving, resolve open work, preserve unique history and recovery assets, and confirm authorization for that repository. Verify the resulting state on the host. Archiving grants no permission to delete anything.
+
 ## Default Development Workflow
 
 1. Begin with read-only inspection of the target repository's worktree, branch, remotes, and existing worktrees. Preserve changes made by other agents.

@@ -325,10 +325,12 @@ test("missing UI translations fall back to English and then the stable key", asy
 
 test("home presents two entries and playbooks presents two ways to do the same work", async ({ page }) => {
   await page.goto(url('index.html'));
-  await expect(page.locator('main h1:visible')).toHaveText('AI-Assisted Development Standards');
+  await expect(page.locator('main h1:visible')).toHaveText('Workspace Standards');
+  await expect(page.getByRole('link', { name: 'project ownership' })).toHaveAttribute('href', /\/docs\/maintenance\/lifecycle\.md$/);
   await expect(page.locator('.locale-panel:visible .handbook-index li')).toHaveCount(2);
   await page.selectOption('.locale', 'zh-CN');
-  await expect(page.locator('main h1:visible')).toHaveText('AI 辅助开发规范');
+  await expect(page.locator('main h1:visible')).toHaveText('工作区规范');
+  await expect(page.getByRole('link', { name: '项目归属' })).toHaveAttribute('href', /\/docs\/maintenance\/lifecycle\.zh-CN\.md$/);
   await expect(page.locator('[data-locale="zh-CN"] .handbook-index a')).toHaveText(['开发规范', '提示词与 Skill']);
   await expect(page.locator('main')).not.toContainText('适用范围');
   await page.selectOption('.locale', 'en-US');
