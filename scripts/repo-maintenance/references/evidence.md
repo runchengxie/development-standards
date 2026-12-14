@@ -4,6 +4,8 @@ Maintain a concise task-local fact ledger rather than rescanning unchanged repos
 
 Record repository/path/role, instructions, branch, baseline revision, dirty state, submodule gitlink and checked-out SHA, public contracts and consumers. For a finding record source location, observed/expected behavior, baseline reproduction, priority, compatible remedy and validation result. Never include credentials or customer data.
 
+For migrations, track each capability from its source to the final maintained repository. Check an example against both revisions and trace consumers, scheduled jobs and recovery assets. Report open work, remaining dependencies and the host's actual archive flag separately. Unknown coverage keeps the handoff open. Task cleanup never implies repository archival or deletion.
+
 At phase handoff record changed contracts, actual implemented behavior, affected files, validation commands/results, baseline failures and remaining issues. Invalidate only facts affected by new changes. A docs defect revealing a product bug returns to code only for that defect; a closeout failure returns to its owning phase. Re-run checks affected by the correction. Stop dependent work when required contracts or environment are unavailable and report it accurately; complete independent authorized work.
 
 Completion requires no newly introduced unresolved regression, accurate docs for implemented behavior and explicit remaining limits. Distinguish implemented, committed, merged, released, deployed and adopted by consumers using evidence for each state. Existing session authorization governs delivery; this Skill adds no blanket permission for external mutations.

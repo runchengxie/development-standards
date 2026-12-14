@@ -8,7 +8,7 @@ const cacheId = createHash("sha256")
   .slice(0, 12);
 export default defineConfig({
   site: "https://runchengxie.github.io",
-  base: "/quant-workspace-standards",
+  base: "/development-standards",
   output: "static",
   trailingSlash: "always",
   outDir:

@@ -1,8 +1,8 @@
-# AI 辅助开发规范
+# 开发规范
 
-这套规范说明怎样和 AI 编程助手一起维护项目。从动手前了解项目，到分开处理多个任务、验证修改，再到提交和收尾，都有对应的规则。
+这套规范适用于与 AI 编程助手共同维护多个仓库的工作区。它说明代码和数据放在哪里、怎样验证改动，以及项目迁移时如何交接维护职责。
 
-[English](README.md) · [在线阅读](https://runchengxie.github.io/quant-workspace-standards/)
+[English](README.md) · [在线阅读](https://runchengxie.github.io/development-standards/)
 
 ## 主要管什么
 
@@ -19,10 +19,11 @@
 
 先读[中文规范](AGENTS.zh-CN.md)，需要核对原文时看[英文规范](AGENTS.md)。按自己的工作区调整通用规则，再把项目边界和验证命令写进各项目的 AGENTS.md。为各工具配置[工作区指令的显式加载](docs/adopting.zh-CN.md#指令分层与显式加载)，覆盖从仓库和任务 worktree 启动的情况。
 
-反复做仓库维护时，可以使用 [repo-maintenance](scripts/repo-maintenance/SKILL.md)。它支持只读审计、代码维护、文档检查和任务收尾。[提示词与 Skill 页面](https://runchengxie.github.io/quant-workspace-standards/playbooks/index.html)提供完整提示词、安装方法和一次模拟演练。
+反复做仓库维护时，可以使用 [repo-maintenance](scripts/repo-maintenance/SKILL.md)。它支持只读审计、代码维护、文档检查和任务收尾。[提示词与 Skill 页面](https://runchengxie.github.io/development-standards/playbooks/index.html)提供完整提示词、安装方法和一次模拟演练。
 
 ## 需要时再看
 
+- [项目归属、验证与退役](docs/maintenance/lifecycle.zh-CN.md)
 - [本地配置](docs/workspace-configuration.zh-CN.md)
 - [推送、清理与规范差异的只读检查](docs/maintenance/tools.zh-CN.md)
 - [本地验证回执与恢复证据](docs/maintenance/validation-evidence.zh-CN.md)

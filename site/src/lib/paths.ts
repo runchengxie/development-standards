@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 export const repoRoot = resolve(process.cwd(), "..");
 export const siteRoot = process.cwd();
 export const siteUrl =
-  "https://runchengxie.github.io/quant-workspace-standards/";
+  "https://runchengxie.github.io/development-standards/";
 export const routes = {
   home: "index.html",
   standards: "standards/index.html",

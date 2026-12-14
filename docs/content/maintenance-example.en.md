@@ -26,7 +26,7 @@ Change only the README default from 3 to 2. Compare its diff, run both commands 
 | PR / merged | Not performed; no remote or authorization |
 | Released / deployed / adopted | Not verified |
 
-In a real repository, continue through its existing authorized branch and PR workflow. Run [the push preflight](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/maintenance/tools.en.md) before pushing, verify the actual current remote and required checks, and record the real PR and merge revision. This exercise does not invent those states merely to complete the story.
+In a real repository, continue through its existing authorized branch and PR workflow. Run [the push preflight](https://github.com/runchengxie/development-standards/blob/main/docs/maintenance/tools.en.md) before pushing, verify the actual current remote and required checks, and record the real PR and merge revision. This exercise does not invent those states merely to complete the story.
 
 ### Decide what can be cleaned
 
@@ -43,6 +43,6 @@ From the standards repository, prepare a new disposable directory outside source
 python3 -B scripts/prepare-maintenance-evals.py --output /tmp/maintenance-example-new
 ```
 
-Run only the selected fixture's request, then compare its files and Git state to the saved baseline. The generator also prepares a locked worktree for the separate closeout case; these are disposable evaluation resources, not real services. Read [the evaluation procedure](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/maintenance/evaluation.md) before running an agent. See [the observed results](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/maintenance/evaluation-2026-10-21.md), including the first closeout failure and its rerun. This small controlled exercise does not estimate native Skill discovery or real-world failure rates.
+Run only the selected fixture's request, then compare its files and Git state to the saved baseline. The generator also prepares a locked worktree for the separate closeout case; these are disposable evaluation resources, not real services. Read [the evaluation procedure](https://github.com/runchengxie/development-standards/blob/main/docs/maintenance/evaluation.md) before running an agent. See [the observed results](https://github.com/runchengxie/development-standards/blob/main/docs/maintenance/evaluation-2026-10-21.md), including the first closeout failure and its rerun. This small controlled exercise does not estimate native Skill discovery or real-world failure rates.
 
 </details>

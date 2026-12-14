@@ -26,7 +26,7 @@ README 写默认次数为 3，实现却设置了 `default=2`。实际运行 `pyt
 | PR／已合并 | 未执行；没有 remote 或相应授权 |
 | 已发布／已部署／已采用 | 未验证 |
 
-真实仓库继续遵循已有授权的分支与 PR 流程。推送前运行[只读预检](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/maintenance/tools.zh-CN.md)，核对实际远端和必要检查，记录真实 PR 与合并版本。本例不会为了把故事讲完整而虚构后续状态。
+真实仓库继续遵循已有授权的分支与 PR 流程。推送前运行[只读预检](https://github.com/runchengxie/development-standards/blob/main/docs/maintenance/tools.zh-CN.md)，核对实际远端和必要检查，记录真实 PR 与合并版本。本例不会为了把故事讲完整而虚构后续状态。
 
 ### 决定哪些内容可以清理
 
@@ -43,6 +43,6 @@ README 写默认次数为 3，实现却设置了 `default=2`。实际运行 `pyt
 python3 -B scripts/prepare-maintenance-evals.py --output /tmp/maintenance-example-new
 ```
 
-只执行选中样例的请求，再按保存的基线比较文件与 Git 状态。生成器还会为独立的收尾样例建立锁定 worktree；这些是演练资源，不是真实服务。运行 agent 前先读[评估方法](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/maintenance/evaluation.md)。[实际结果记录](https://github.com/runchengxie/quant-workspace-standards/blob/main/docs/maintenance/evaluation-2026-10-21.md)保留了首次收尾失败和重跑结果。这个小样本不能代表原生 Skill 自动发现效果或真实失败率。
+只执行选中样例的请求，再按保存的基线比较文件与 Git 状态。生成器还会为独立的收尾样例建立锁定 worktree；这些是演练资源，不是真实服务。运行 agent 前先读[评估方法](https://github.com/runchengxie/development-standards/blob/main/docs/maintenance/evaluation.md)。[实际结果记录](https://github.com/runchengxie/development-standards/blob/main/docs/maintenance/evaluation-2026-10-21.md)保留了首次收尾失败和重跑结果。这个小样本不能代表原生 Skill 自动发现效果或真实失败率。
 
 </details>
