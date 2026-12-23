@@ -4,30 +4,27 @@ These standards apply to a workspace containing multiple independent repositorie
 
 ## Instruction Scope and Workspace Roots
 
-- Keep personal collaboration preferences in global agent instructions, shared development conventions in workspace instructions, and project boundaries and validation commands in each repository's `AGENTS.md`. Keep each instruction at the narrowest scope where it applies and avoid repeating the same rule across layers.
-- Explicitly load the applicable workspace instructions through each tool's user-level instructions or launcher before project work, including from repository and task-worktree entry points. Do not assume tools discover workspace rules outside the repository; report an unavailable required instruction file before making changes.
-- Use the workspace root for tasks spanning multiple repositories. For work confined to one repository, use that repository or its task worktree as the working directory. Keep the workspace container separate from the repositories it contains.
-- Define `CODE_ROOT` as the source workspace, `DATA_ROOT` as the root for data and generated files, and `CONFIG_ROOT` as the private configuration directory for the workspace owner. These names represent configured absolute paths, not fixed directory names or shell-specific syntax. The roots may be on different drives or mount points.
-- Resolve roots from explicitly configured environment variables or machine-local settings. Store shared machine-local path settings in `CONFIG_ROOT/shared/workspace.toml`, and identify the settings file and resolved roots in the local workspace instructions or launcher. This file is a convention; tools must explicitly read it or receive the resolved values through their environment.
-- Keep concrete machine paths outside the public standards repository. Use root variables in shared examples and resolve them before running commands. Tool-specific configuration belongs in the locations required by the tool.
+- Put personal preferences in global instructions, shared conventions here and project limits and checks in each repository’s `AGENTS.md`. Avoid repeating rules across layers.
+- Configure each tool’s user instructions or launcher to load this file before project work, even from a repository or worktree. Report missing required instructions before editing.
+- Work at the workspace root across repositories, or in the target repository or task worktree for one project. Keep the container separate from its repositories.
+- Resolve absolute paths for `CODE_ROOT` (source), `DATA_ROOT` (data and generated files) and `CONFIG_ROOT` (private settings) from explicit environment variables or local settings. Roots may span drives or mounts. Avoid fixed directory names and shell-specific syntax.
+- Record shared paths in `CONFIG_ROOT/shared/workspace.toml`. Identify that file and the resolved paths in local instructions or the launcher. Tools must read it explicitly or receive the paths through the environment.
+- Use root variables in public examples and resolve them before execution. Derive shareable paths from these roots. Keep machine paths private and tool configuration in the required locations.
 
 ## Product Internationalization
 
-- For user-facing software that supports multiple languages, keep translatable text in locale catalogs rather than embedding it in UI components. Use stable semantic keys, interpolation for dynamic values, plural-aware messages, and locale-aware formatting.
-- Default to English and provide an explicit language switch when multiple locales are supported. Preserve the user's selection when practical, and fall back to English when a translation is missing.
-- Keep locale selection separate from business logic. Store timestamps and other values according to the data contract; format them for display using the selected locale and an explicit time zone.
-- Keep machine logs, APIs, persisted data, and internal identifiers stable and language-neutral. Translate human-facing UI text and documentation instead of changing data or protocol values by locale.
-
-- Use English for the default `README.md` and reader-facing documentation without a locale suffix. Put Chinese translations in explicitly named files such as `README.zh-CN.md` and `docs/setup.zh-CN.md`; use the corresponding locale suffix for other translations. Preserve established explicit English filenames such as `.en.md` when changing them would break existing links or contracts.
-- Add visible reciprocal language links near the top of each translated document and its English counterpart. Keep translated instructions, examples, limitations and links aligned when the source changes; do not require translations of every internal note or historical record.
-- Keep the root README concise: explain the project, its current scope and the next useful steps, then link to detailed setup, architecture, usage and operations documentation under `docs/`.
+- For multilingual interfaces, keep text in locale catalogs with stable semantic keys, interpolation, plural forms and locale-aware formatting. Default and fall back to English. Offer an explicit switch and remember the selection when practical.
+- Keep language choice separate from logic. Keep logs, APIs, stored data, protocol values and identifiers stable across locales. Translate interfaces and reader documentation. Store timestamps per contract and display them with the selected locale and an explicit time zone.
+- Write `README.md` and unsuffixed reader documentation in English. Name translations by locale, e.g. `README.zh-CN.md` and `docs/setup.zh-CN.md`. Preserve established `.en.md` links and contracts.
+- Link translations both ways near the top. Align instructions, examples, limitations and links. Internal notes and historical records need no translation.
+- Keep the root README short. Explain purpose, scope and next steps, then link to setup, architecture and operations under `docs/`.
 
 ## Reader-Facing Content and Research Sources
 
-- Apply these principles to websites, public-facing text, explanatory documentation, reports, research notes, and similar content. Lead with the current conclusion or the reader's next useful action, then provide evidence, scope, and limitations in the order needed to assess it. Match the language and level of detail to the intended audience.
-- Keep topic lists concise and useful for navigation: show the topic, a brief conclusion, evidence stage, sample scope, and the most important open question. Put detailed evidence, experiments, changes in interpretation, and source records in the relevant topic page. Provide cross-topic comparisons through a separate entry when they help readers compare like-for-like evidence. Avoid repeating the same full evidence in several places.
-- Use progressive disclosure for lengthy provenance and reproduction details. Keep material uncertainty, source changes, and limitations visible wherever they affect the conclusion. Preserve complete research records and stable identifiers even when their presentation is folded or moved.
-- Review generated prose for obscure wording, literal translations, unnecessary language mixing, repetition, and formulaic or promotional phrasing. Write natural language that a native speaker can read easily. Explain necessary specialist terms briefly and retain accurate names, quotations, technical identifiers, and inline code where useful.
+- Lead with the conclusion or next action. Present evidence, scope and limits in the order the audience needs to assess the claim.
+- In topic lists, show the topic, conclusion, evidence stage, sample scope and main open question. Keep experiments, source records and changes in interpretation on the topic page. Link to separate like-for-like comparisons when useful.
+- Keep key uncertainties, source changes and limitations visible. Retain complete research records and stable identifiers even when folding provenance or reproduction details.
+- Use natural language. Explain essential terms, preserve accurate names, quotes and code, and remove repetition, awkward translations, unnecessary language mixing and promotional phrasing.
 
 ## Project Ownership and Retirement
 
@@ -64,20 +61,18 @@ These standards apply to a workspace containing multiple independent repositorie
 
 ## Project Configuration and Credentials
 
-- Store personal project configuration, production settings, credentials, and machine-specific paths under `CONFIG_ROOT`, outside source repositories and temporary worktrees. Unless an existing layout specifies otherwise, use `~/.config/<owner>/` on both Windows and Linux, honoring an explicitly configured `XDG_CONFIG_HOME` when present. Resolve `~` to the current user's home directory. Keep tool-specific settings in the locations required by the tool.
-- Before creating a configuration file, inspect and follow existing grouping under `CONFIG_ROOT/projects/`, `deployments/`, and `shared/`. Maintain one authoritative copy of each credential and refer to it from consumers.
-- Use `projects/<repo>/` for personal project settings, `deployments/<repo>/` for deployment-specific settings, and `shared/` only for configuration genuinely shared by multiple projects. Derive paths from the configured roots; do not hard-code a person's absolute path in shareable code.
-- On Unix-like systems, set credential files to mode `0600` and directories containing only credentials to mode `0700`. On Windows, use ACLs to restrict access to the owner and explicitly required service identities. Keep logs, runtime results, and raw data in their designated locations outside the configuration directory.
-- Keep workspace development standards in a valid Git repository with an access level appropriate for the content. Include only general standards in a public repository; remove personal hostnames, absolute paths, and machine-specific credential file paths. Tool-specific settings belong in the locations required by those tools.
+- Keep credentials, production and personal settings and machine paths under `CONFIG_ROOT`, outside checkouts. Unless already configured, use `~/.config/<owner>/` on Linux and Windows, resolving `~` to the current home and honoring `XDG_CONFIG_HOME`.
+- Inspect existing groups first. Use `projects/<repo>/` for personal settings, `deployments/<repo>/` for deployments and `shared/` only across projects. Reference one authoritative copy per credential.
+- Use Unix mode `0600` for credentials and `0700` for credential-only directories. Restrict Windows ACLs to the owner and required service identities. Keep logs, raw data and runtime results outside configuration.
+- Version workspace standards in Git with appropriate access. Publish only general conventions, excluding personal hostnames, absolute paths and machine-specific credential locations.
 
 ## Data and Generated Files
 
-- Store project data, retained runtime state, reports, models, charts, and other generated files under `DATA_ROOT` by default. Do not put them in source repositories, temporary worktrees, or the private owner configuration namespace.
-- Map project groupings relative to `CODE_ROOT` onto `DATA_ROOT`. For example, data for `CODE_ROOT/quant/<repo>/` belongs under `DATA_ROOT/quant/<repo>/`, while data for `CODE_ROOT/<repo>/` belongs under `DATA_ROOT/<repo>/`. Preserve useful relative structure within each project when practical; generated subdirectories follow the project's data contract rather than blindly mirroring its source tree. Resolve task worktrees to their owning repository so temporary worktree names never determine permanent data paths.
-- Store data shared across repositories under the authoritative owner's project directory. Consumers should access it through an explicit path or a published asset contract; do not copy data just to mirror source layout.
-- Keep authoritative inputs and stable shared data paths under the owning repository's data directory. Put parallel tasks' generated results in distinct task-specific subdirectories there, using an explicit task identifier rather than deriving permanent paths from temporary worktree names. Concurrent tasks must not overwrite one another's outputs.
-- Update shared results or `current`/`latest` pointers only through an explicitly coordinated publication step. Reading shared inputs does not authorize replacing them or publishing task outputs as the shared version.
-- A repository's own `AGENTS.md`, data contract, or production configuration may specify a stable data root, external storage, release directory, or other layout. Follow the more specific requirement.
-- Before changing an existing data directory, inventory symlinks, manifests, `current`/`latest` aliases, running jobs, and downstream references. This mapping convention does not authorize moving or deleting existing data.
+- Default to `DATA_ROOT` for project data, runtime state, reports, models, charts and generated files. Keep them outside checkouts, temporary worktrees and private configuration. Follow more specific repository instructions, data contracts and production layouts.
+- Preserve the owning repository’s path relative to `CODE_ROOT`, e.g. `quant/<repo>/` maps to `DATA_ROOT/quant/<repo>/`. Use the project’s layout within it. Resolve worktrees to their owner before deriving paths.
+- Keep authoritative inputs and stable shared results in the owning project’s data directory. Consumers use an explicit path or published contract. Avoid layout-only copies.
+- Give concurrent tasks separate output subdirectories under the owner’s data directory using explicit task IDs. Never overwrite another task’s results or derive permanent paths from worktree names.
+- Only coordinated publication may replace shared outputs or advance `current`/`latest`. Read access grants no publication rights.
+- Before changes, inventory symlinks, manifests, aliases, running jobs and downstream references. Mapping alone never authorizes moving or deleting existing data.
 
 Repository-specific `AGENTS.md` files retain their more specific quality gates, permissions, and production boundaries.
