@@ -15,6 +15,8 @@ Use these standards when working with AI coding agents across repositories. They
 
 ## How to use it
 
+[pstack adoption and parallel development](docs/pstack.md)
+
 Preserving work, verifying changes and respecting authorization are general principles. Automatic merging, the exact directory layout and the standing delivery permissions are choices made by this workspace. See [what to keep and what to adapt](docs/adopting.md) before adopting them.
 
 Start with [the standards](AGENTS.md), or [the Chinese translation](AGENTS.zh-CN.md). Adapt the general rules to your workspace and keep project-specific boundaries and validation commands in each project's AGENTS.md. Configure each tool to [explicitly load workspace instructions](docs/adopting.md#instruction-layers-and-explicit-loading), including when starting inside a repository or task worktree.
