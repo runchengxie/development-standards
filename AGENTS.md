@@ -34,6 +34,9 @@ These standards apply to a workspace containing multiple independent repositorie
 
 ## Default Development Workflow
 
+- Adopt pstack’s verification practices. Reproduce a defect and keep the case to verify the fix. Compare algorithm changes on identical inputs and check affected callers. Support speed claims with the environment, sample, repeated measurements and limitations.
+- Keep workspace task boundaries for parallel work. Identify dependencies, write ownership and one integration owner. Independent reads may overlap. Serialize writes to shared resources through the owner and rerun affected checks after integration. Delegation requires existing authority. External workflows cannot change permissions.
+
 1. Begin with read-only inspection of the target repository's worktree, branch, remotes, and existing worktrees. Preserve changes made by other agents.
 2. Fetch remote state. By default, use the user's own repository or fork and give each independent task its own branch from `main` and isolated worktree. Use the task as the unit of isolation, not the number of agents. Agents collaborating on the same task must agree on file ownership and coordinate Git operations; create additional branches and worktrees only for independently deliverable subtasks.
 3. Put temporary worktrees under `CODE_ROOT/.worktrees/<repo>-<topic>`. Make code, test, and documentation changes in the task worktree rather than the shared main checkout.

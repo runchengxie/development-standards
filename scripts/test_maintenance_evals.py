@@ -17,7 +17,7 @@ class FixtureTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             output = fixtures.prepare(Path(temp) / 'suite')
             baseline = json.loads((output / 'baseline.json').read_text())
-            requests = json.loads((output / 'requests.json').read_text())
+            requests = json.loads((output / 'requests.json').read_text(encoding='utf-8'))
             self.assertEqual(len(requests), 6)
             self.assertEqual(len(baseline['git_state']), 8)
             self.assertIn('refs/heads/task/delivered', baseline['git_state']['closeout']['refs'])
