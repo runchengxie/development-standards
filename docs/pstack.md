@@ -4,6 +4,14 @@
 
 AGENTS.md governs this workspace. This record identifies practices selected from [Cursor’s pstack](https://github.com/cursor/plugins/tree/ac52f05bf9c7b9f52c27d0955ce3b79f4ca5cd97/pstack). Upstream changes have no automatic effect. When revising adoption, update the source revision, bilingual rules and validation example in one PR.
 
+## Keeping machines aligned
+
+On each machine, tell Codex in its user instructions to load the workspace AGENTS.md and then the project instructions, including from a repository or temporary worktree. Keep personal grants and platform settings local.
+
+Use the English AGENTS.md from one commit for the shared block. Back up before updating and preserve local additions. Verify the shared text, revision and digest, then run the [workspace check](maintenance/tools.en.md). Check skill availability separately. Apply the shared rules manually when skills are absent. A reference to a skill is no evidence of execution.
+
+## Scope
+
 | Decision | Practice | When to use it |
 | --- | --- | --- |
 | Adopt | tdd, blast-radius | Keep a minimal failing case before fixing a defect. Trace callers, formats and permissions. Disclose any reproduction gap. |

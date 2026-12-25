@@ -15,7 +15,7 @@ Use these standards when working with AI coding agents across repositories. They
 
 ## How to use it
 
-[pstack adoption and parallel development](docs/pstack.md)
+Use the [selected pstack practices](docs/pstack.md) to reproduce defects, trace affected callers and benchmark changes. This repository records the selection and our own rules for isolation, permissions, data and delivery. Each project's AGENTS.md supplies its acceptance checks and limits. Without installed skills, follow the workspace checks manually.
 
 Preserving work, verifying changes and respecting authorization are general principles. Automatic merging, the exact directory layout and the standing delivery permissions are choices made by this workspace. See [what to keep and what to adapt](docs/adopting.md) before adopting them.
 
