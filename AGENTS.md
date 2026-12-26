@@ -29,12 +29,6 @@ These standards apply to a workspace containing multiple independent repositorie
 - Keep key uncertainties, source changes and limitations visible. Retain complete research records and stable identifiers even when folding provenance or reproduction details.
 - Use natural language. Explain essential terms, preserve accurate names, quotes and code, and remove repetition, awkward translations, unnecessary language mixing and promotional phrasing.
 
-## Reuse During Concept Design
-
-- When shaping a new project or substantial capability, first look for existing work in the workspace. Before settling on an approach, briefly search the web for relevant templates, reference projects, maintained libraries or open-source frameworks when external research is allowed. Keep private context out of searches.
-- Compare plausible options on fit, maintenance, license and data rights, integration effort and limitations. Link the most useful sources in the existing plan or PR and explain what to reuse, adapt or build and why. If no suitable option emerged or research was unavailable, note that briefly. A reference does not authorize copying, installing or sending data.
-- Scale the check to the decision. Reuse recent findings when still applicable. Routine fixes and small changes need no separate search or new document.
-
 ## Project Ownership and Retirement
 
 - Identify the repository responsible for each capability and the contract its consumers use. Keep the owner, verification command, expected result and last verified revision in project records. Refresh the check when the contract changes. External playbooks must respect local permissions and cleanup rules.
@@ -42,6 +36,10 @@ These standards apply to a workspace containing multiple independent repositorie
 - Distinguish a maintenance decision from the host's archive flag. Before archiving, resolve open work, preserve unique history and recovery assets, and confirm authorization for that repository. Verify the resulting state on the host. Archiving grants no permission to delete anything.
 
 ## Default Development Workflow
+
+- When shaping a new project or substantial capability, first look for existing work in the workspace. Before settling on an approach, briefly search the web for relevant templates, reference projects, maintained libraries or open-source frameworks when external research is allowed. Keep private context out of searches.
+- Compare plausible options on fit, maintenance, license and data rights, integration effort and limitations. Link the most useful sources in the existing plan or PR and explain what to reuse, adapt or build and why. If no suitable option emerged or research was unavailable, note that briefly. A reference does not authorize copying, installing or sending data.
+- Scale the check to the decision. Reuse recent findings when still applicable. Routine fixes and small changes need no separate search or new document.
 
 - Adopt pstack’s verification practices. Reproduce a defect and keep the case to verify the fix. Compare algorithm changes on identical inputs and check affected callers. Support speed claims with the environment, sample, repeated measurements and limitations.
 - Keep workspace task boundaries for parallel work. Identify dependencies, write ownership and one integration owner. Independent reads may overlap. Serialize writes to shared resources through the owner and rerun affected checks after integration. Delegation requires existing authority. External workflows cannot change permissions.
