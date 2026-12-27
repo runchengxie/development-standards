@@ -4,6 +4,14 @@
 
 Use this pattern for bilingual research sites and portfolio previews. Each site owns its evidence, translations and implementation. Keep links between sites independent of a shared runtime.
 
+## Public sources and links
+
+On public research pages, reports and reader guides, describe commercial feeds and paid APIs by the data they supply. For example, use “daily equity prices” when the provider is incidental. Keep exchange names, regulatory filings, public datasets, benchmark names and required credits. Preserve source links, stable identifiers, interface names and original records. If a source change affects comparability, explain the difference and date it.
+
+Check the rendered versions in both languages, including captions, tooltips and exports. Review matches in context. A generic label cannot conceal a linked source or make licensed data publishable.
+
+Link directly to the verified canonical site, including its project path and language. When publishing a change, check the affected page and its assets once. If a request fails, distinguish a redirect or a proxy failure from a failed deployment before changing configuration.
+
 ## Reading a chart
 
 Give readers a short local contents list on long pages. Use meaningful headings, stable section IDs and visible keyboard focus. Preserve the locale, filters and existing deep links when navigating. When a fragment stores language, use a focusable scroll target without replacing the fragment.
