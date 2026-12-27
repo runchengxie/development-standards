@@ -42,6 +42,7 @@ These standards apply to a workspace containing multiple independent repositorie
 - Scale the check to the decision. Reuse recent findings when still applicable. Routine fixes and small changes need no separate search or new document.
 
 - Adopt pstack’s verification practices. Reproduce a defect and keep the case to verify the fix. Compare algorithm changes on identical inputs and check affected callers. Support speed claims with the environment, sample, repeated measurements and limitations.
+- Document supported operating systems in each project. For projects used on multiple operating systems, run automated tests on each supported system, including platform-specific paths, permissions and installation. Single-platform projects may use native features of their target system.
 - Keep workspace task boundaries for parallel work. Identify dependencies, write ownership and one integration owner. Independent reads may overlap. Serialize writes to shared resources through the owner and rerun affected checks after integration. Delegation requires existing authority. External workflows cannot change permissions.
 
 1. Begin with read-only inspection of the target repository's worktree, branch, remotes, and existing worktrees. Preserve changes made by other agents.
