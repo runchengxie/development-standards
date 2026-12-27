@@ -35,14 +35,12 @@ These standards apply to a workspace containing multiple independent repositorie
 - For a handoff, trace redirects to the final owner, compare behavior on the same inputs and check live consumers, jobs and recovery paths. Keep the old entry point available while acceptance or dependencies remain unresolved. Record which responsibilities moved and which remain.
 - Distinguish a maintenance decision from the host's archive flag. Before archiving, resolve open work, preserve unique history and recovery assets, and confirm authorization for that repository. Verify the resulting state on the host. Archiving grants no permission to delete anything.
 
-## Contribution Scope and Reviewability
+## Default Development Workflow
 
 - Keep each PR focused on one outcome. Include the tests and documentation needed to verify it. Split unrelated changes that a maintainer could accept or revert separately. Avoid incidental formatting, renames and refactors.
 - Read the contribution rules and recent changes. Reuse existing patterns and dependencies. Preserve behavior outside the fix. Discuss new dependencies, architecture changes and product decisions with maintainers before implementing them.
 - Make atomic commits that explain the intent and include relevant regression tests. Keep each commit buildable where practical. Review the full diff against the target branch and report observable changes, verification, compatibility risks and untested cases.
 - In third-party repositories, follow the maintainer’s branch and review process. Keep personal tooling and workspace rules out of the project. Leave merging and deployment to maintainers unless explicitly authorized for that repository. Write access alone grants neither permission.
-
-## Default Development Workflow
 
 - When shaping a new project or substantial capability, first look for existing work in the workspace. Before settling on an approach, briefly search the web for relevant templates, reference projects, maintained libraries or open-source frameworks when external research is allowed. Keep private context out of searches.
 - Compare plausible options on fit, maintenance, license and data rights, integration effort and limitations. Link the most useful sources in the existing plan or PR and explain what to reuse, adapt or build and why. If no suitable option emerged or research was unavailable, note that briefly. A reference does not authorize copying, installing or sending data.
