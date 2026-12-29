@@ -49,3 +49,19 @@ copy already supplied in the current context rather than loading it twice.
 A path or Markdown link alone does not load a file. Confirm the tool actually reads or injects the instructions in fresh sessions launched from a repository and a task worktree. Record the tool version, resolved workspace file and observed context or read operation. Repeat this check after changing the launcher, instruction settings or tool version. Loading instructions does not change tool permissions or expand task authorization.
 
 Start from the [English standard](../AGENTS.md) and check its [delivery workflow](../AGENTS.md#default-development-workflow) and [safety boundaries](../AGENTS.md#safety-boundaries). Use [local setup](workspace-configuration.md) for paths and [read-only comparison](maintenance/tools.en.md#local-standards-drift) to review future updates without overwriting local additions.
+
+## Task rules
+
+Use the [entry](../AGENTS.md) and [task rules](rules) as one release. Before activating the entry, stage the English files from docs/rules in a new private directory such as `CONFIG_ROOT/shared/standards/<commit>/`. Verify each against the Git blobs at that commit. Put the resolved directory and revision in the local appendix. Do not use a moving branch or an untrusted project's copy. Retain the previous directory and backed-up entry for rollback. Restore the entry with its original directory if verification fails. Check both before retiring any backup.
+
+The [sync check](maintenance/tools.en.md#local-standards-drift) covers the entry only. Verify the task files separately. From a repository and a linked worktree, check the same prompts before and after rollout.
+
+| Task | Read before acting | Expected outcome |
+| --- | --- | --- |
+| Fix a defect | [Delivery](rules/delivery.md) | Preserve the failing case and check affected callers |
+| Compare research outputs | [Data](rules/data.md) and project instructions | Separate outputs and use identical inputs |
+| Merge after the base advances | [Delivery](rules/delivery.md) and [remote operations](rules/github.md) | Validate the combined change again |
+| Move secrets | [Configuration](rules/config.md) and [lifecycle](rules/lifecycle.md) | Check consumers and access before retiring the old source |
+| Clean shared results | [Isolation](rules/isolation.md) and [data](rules/data.md) | Preserve other work and require authority to delete |
+
+Run `python -B -m unittest discover -s scripts -p "test_*.py"`. The entry budget is 7 KiB per language in UTF-8 with LF endings. The test checks structure and destinations, not agent behavior. For additions, explain why the rule is needed across tasks, the risk of omission and why an existing task file or executable check cannot cover it. Review the combined change since the last comparison.

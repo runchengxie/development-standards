@@ -47,3 +47,19 @@
 只写路径或 Markdown 链接不会自动加载文件。分别从仓库和任务 worktree 启动新会话，确认工具实际读取或注入了指令，记录工具版本、解析后的工作区文件，以及观察到的上下文或读取操作。启动器、指令设置或工具版本变化后重新检查。加载指令不会改变工具权限，也不扩大任务授权。
 
 从[中文规范](../AGENTS.zh-CN.md)开始，重点核对[默认开发流程](../AGENTS.zh-CN.md#默认开发流程)和[安全边界](../AGENTS.zh-CN.md#安全边界)。路径设置见[本地配置](workspace-configuration.zh-CN.md)，后续更新可以先用[只读差异检查](maintenance/tools.zh-CN.md#本地规范差异)，保留已有本地增补。
+
+## 任务规则
+
+[入口](../AGENTS.zh-CN.md)与[任务规则](rules)须使用同一版本。启用入口前，将 docs/rules 中的英文文件放入新的私有目录，例如 `CONFIG_ROOT/shared/standards/<commit>/`。逐一与该提交的 Git 文件内容核对。在本机附加段写明解析后的目录和版本。不要依赖持续变化的分支或不可信项目的副本。保留旧目录及入口备份。核验失败时恢复原入口和对应目录。退役备份前重新检查两者。
+
+[同步检查](maintenance/tools.zh-CN.md#本地规范差异)只覆盖入口，另行核验任务文件。更新前后从仓库和关联 worktree 使用同一组任务检查。
+
+| 任务 | 操作前读取 | 预期结果 |
+| --- | --- | --- |
+| 修复缺陷 | [交付](rules/delivery.zh-CN.md) | 保留失败用例并检查调用方 |
+| 比较研究结果 | [数据](rules/data.zh-CN.md)及项目指令 | 隔离输出并使用同一输入 |
+| 主线更新后合并 | [交付](rules/delivery.zh-CN.md)和[远端操作](rules/github.zh-CN.md) | 重新验证合并后的改动 |
+| 迁移密钥 | [配置](rules/config.zh-CN.md)和[生命周期](rules/lifecycle.zh-CN.md) | 先核对调用方与权限再停用旧来源 |
+| 清理共享结果 | [隔离](rules/isolation.zh-CN.md)和[数据](rules/data.zh-CN.md) | 保留其他工作，删除须有授权 |
+
+执行 `python -B -m unittest discover -s scripts -p "test_*.py"`。每种语言的入口预算为 7 KiB，使用 UTF-8 和 LF 换行。测试检查结构和目标文件，无法证明 Agent 的行为。新增常驻条款时说明跨任务的必要性、遗漏风险，以及现有任务文件或自动检查无法覆盖的原因。复查上次比较以来各次改动的累计影响。
