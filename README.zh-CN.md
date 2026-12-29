@@ -4,6 +4,8 @@
 
 [English](README.md) · [在线阅读](https://runchengxie.github.io/development-standards/)
 
+安装时从同一提交获取英文入口和[任务规则](docs/rules)，按[安装与核验步骤](docs/adopting.zh-CN.md#任务规则)操作。网站单独下载的文件只含入口。
+
 ## 主要管什么
 
 - 修改前先读项目要求，检查当前分支和已有改动。

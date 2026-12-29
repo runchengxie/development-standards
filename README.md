@@ -4,6 +4,8 @@ Use these standards when working with AI coding agents across repositories. They
 
 [中文说明](README.zh-CN.md) · [Read the website](https://runchengxie.github.io/development-standards/)
 
+Install the English entry **and** [task rules](docs/rules) from the same commit. Follow the [installation and verification steps](docs/adopting.md#task-rules). The website download alone contains only the entry.
+
 ## What this covers
 
 - Read the project's instructions and current state before making changes.
