@@ -412,6 +412,8 @@ test("graph tooltip appears on hover, focus and tap and closes with Escape", asy
  await expect(tip).toContainText("working files");
  await page.keyboard.press("Escape");
  await expect(tip).toBeHidden();
+ // Locale changes reflow the diagram. Move off it before testing keyboard focus.
+ await page.mouse.move(0, 0);
  await node.focus();
  await expect(tip).toBeVisible();
  await page.selectOption(".locale", "zh-CN");
