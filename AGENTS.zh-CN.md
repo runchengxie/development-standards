@@ -9,7 +9,7 @@
 ## 指令作用范围与工作区根目录
 
 - 个人偏好写在全局指令，共享规则放在工作区，项目约定放在纳入版本管理的项目 AGENTS.md。各工具须显式加载本文件。设置工作区、接手项目或修改规则时读 `workspace.md`。备份本地文件，保留设置与授权。实际规则变更合并后同步，逐台报告已验证版本或阻碍。
-- 从显式环境变量或本机 shared/workspace.toml 解析 CODE_ROOT、DATA_ROOT 和 CONFIG_ROOT。机器路径保密。不要把工作区容器初始化为仓库。
+- 从显式环境变量或本机 shared/workspace.toml 解析 CODE_ROOT、DATA_ROOT 和 CONFIG_ROOT。避免依赖固定的目录名称或特定 shell 语法。机器路径保密。不要把工作区容器初始化为仓库。
 
 ## 产品国际化
 

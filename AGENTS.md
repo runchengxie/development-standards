@@ -9,7 +9,7 @@ Before each relevant action, read the named files in the local rules directory f
 ## Instruction Scope and Workspace Roots
 
 - Keep preferences global, common rules here and project contracts in tracked project AGENTS.md files. Configure tools to load this entry explicitly. Read `workspace.md` for setup, project intake or rule changes. Back up local files, preserve settings and grants, sync active changes after merge and report each target's verified revision or blocker.
-- Resolve CODE_ROOT, DATA_ROOT and CONFIG_ROOT from explicit environment or local shared/workspace.toml. Keep machine paths private. Never initialize the workspace container as a repository.
+- Resolve CODE_ROOT, DATA_ROOT and CONFIG_ROOT from explicit environment or local shared/workspace.toml. Avoid fixed directory names and shell-specific syntax. Keep machine paths private. Never initialize the workspace container as a repository.
 
 ## Product Internationalization
 
